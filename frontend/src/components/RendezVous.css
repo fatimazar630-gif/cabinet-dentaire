@@ -1,0 +1,169 @@
+/* ZDNA DIAL RENDEZ VOUS */
+
+
+
+
+.rendez-vous {
+  width: 100%;
+}
+
+.rendez-vous h1 {
+  color: #183b56;
+  margin-bottom: 25px;
+}
+
+/* STATISTIQUES */
+.rdv-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.rdv-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.rdv-card h3 {
+  color: #64748b;
+  font-size: 15px;
+}
+
+.rdv-card p {
+  color: #183b56;
+  font-size: 25px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+/* BOUTONS */
+.rendez-vous button {
+  padding: 10px 15px;
+  background-color: #183b56;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 5px;
+}
+
+.rendez-vous button:hover {
+  background-color: #315b78;
+}
+
+/* FORMULAIRE */
+.rdv-form {
+  background: white;
+  padding: 25px;
+  margin: 20px 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  max-width: 850px;
+}
+
+.rdv-form h2 {
+  grid-column: 1 / -1;
+  color: #183b56;
+  margin-bottom: 10px;
+}
+
+.rdv-form label {
+  color: #183b56;
+  font-weight: 600;
+}
+
+.rdv-form input,
+.rdv-form select,
+.rdv-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-family: Arial, sans-serif;
+}
+
+.rdv-form textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.rdv-form button {
+  align-self: center;
+}
+
+/* RECHERCHE ET FILTRE */
+.rdv-filtres {
+  margin-top: 20px;
+}
+
+.rdv-filtres input,
+.rdv-filtres select {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  margin: 5px;
+}
+
+/* TABLEAU */
+.rendez-vous table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  margin-top: 20px;
+}
+
+.rendez-vous th,
+.rendez-vous td {
+  padding: 13px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+
+.rendez-vous th {
+  background: #183b56;
+  color: white;
+}
+
+/* DETAILS */
+.rdv-details {
+  background: white;
+  padding: 25px;
+  margin-top: 25px;
+  max-width: 500px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.rdv-details h2 {
+  color: #183b56;
+  margin-bottom: 20px;
+}
+
+.rdv-details p {
+  margin: 12px 0;
+  color: #444;
+}
+
+/* RESPONSIVE */
+@media (max-width: 800px) {
+  .rdv-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rdv-form {
+    grid-template-columns: 1fr;
+  }
+
+  .rendez-vous {
+    overflow-x: auto;
+  }
+}
+
+

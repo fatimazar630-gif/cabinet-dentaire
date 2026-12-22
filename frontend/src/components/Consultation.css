@@ -1,0 +1,115 @@
+
+.consultations {
+  width: 100%;
+}
+
+.consultations h1 {
+  color: #183b56;
+  margin-bottom: 25px;
+}
+
+.consultations input,
+.consultations select,
+.consultations textarea {
+  padding: 12px;
+  margin: 10px 10px 15px 0;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-family: Arial, sans-serif;
+}
+
+.consultations button {
+  padding: 12px 18px;
+  background-color: #183b56;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 5px;
+}
+
+.consultations button:hover {
+  background-color: #315b78;
+}
+
+/* 🆕 AJOUT: Formulaire */
+.consultation-form {
+  background: white;
+  padding: 25px;
+  margin: 20px 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  max-width: 650px;
+}
+
+.consultation-form h2 {
+  color: #183b56;
+  margin-bottom: 15px;
+}
+
+.consultation-form input,
+.consultation-form select,
+.consultation-form textarea,
+.consultation-modal input,
+.consultation-modal textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.consultation-form textarea,
+.consultation-modal textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+/* 🆕 AJOUT: Tableau */
+.consultations table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  margin-top: 20px;
+}
+
+.consultations th,
+.consultations td {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+
+.consultations th {
+  background: #183b56;
+  color: white;
+}
+
+/* 🆕 AJOUT: Modal */
+.consultation-modal {
+  background: white;
+  padding: 25px;
+  margin: 25px 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  max-width: 650px;
+}
+
+.consultation-modal h2 {
+  color: #183b56;
+  margin-bottom: 20px;
+}
+
+.consultation-modal p {
+  margin: 15px 0;
+}
+
+/* 🆕 AJOUT: Photo */
+.consultation-photo {
+  display: block;
+  max-width: 250px;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin: 15px 0;
+  border: 1px solid #ddd;
+}
