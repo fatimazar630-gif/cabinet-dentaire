@@ -1,33 +1,24 @@
 
 import { useState } from "react";
 
-function Patients() {
-
-  const [patients, setPatients] = useState([
-    { id: 1, nom: "Sara", prenom: "Ahmed", telephone: "0612345678" },
-    { id: 2, nom: "Amrani", prenom: "Youssef", telephone: "0623456789" },
-    { id: 3, nom: "Benali", prenom: "Salma", telephone: "0634567890" }
-  ]);
+function Patients({ patients, setPatients }) {
+ 
 
   const [recherche, setRecherche] = useState("");
 
-  // 🆕 AJOUT: التحكم في إظهار وإخفاء Form
   const [afficherForm, setAfficherForm] = useState(false);
 
-  // 🆕 AJOUT: تخزين معلومات المريض الجديد
+
   const [nouveauPatient, setNouveauPatient] = useState({
     nom: "",
     prenom: "",
     telephone: ""
   });
 
-  // 🆕 AJOUT: تخزين معلومات المريض المراد تعديله
   const [patientModifie, setPatientModifie] = useState(null);
 
-  // 🆕 AJOUT: تخزين معلومات المريض المراد الاطلاع على تفاصيله
   const [patientSelectionne, setPatientSelectionne] = useState(null);
 
-  // 🆕 AJOUT: Fonction pour ajouter un patient
   function ajouterPatient(e) {
     e.preventDefault();
 
@@ -38,7 +29,6 @@ function Patients() {
 
     setPatients([...patients, patient]);
 
-    // 🆕 AJOUT: Vider les champs après l'ajout
     setNouveauPatient({
       nom: "",
       prenom: "",
@@ -52,12 +42,10 @@ function Patients() {
     setPatients(patients.filter((patient) => patient.id !== id));
   }
 
-  // 🆕 AJOUT: Ouvrir formulaire de modification
   function ouvrirModification(patient) {
     setPatientModifie({ ...patient });
   }
 
-  // 🆕 AJOUT: Fonction pour enregistrer les modifications
   function modifierPatient(e) {
     e.preventDefault();
 
@@ -84,12 +72,12 @@ function Patients() {
 
       <h1>Gestion des Patients</h1>
 
-      {/* 🆕 AJOUT: Bouton pour afficher le formulaire */}
+      {}
       <button onClick={() => setAfficherForm(!afficherForm)}>
         {afficherForm ? "Fermer" : "+ Ajouter Patient"}
       </button>
 
-      {/* 🆕 AJOUT: Formulaire d'ajout */}
+      {}
       {afficherForm && (
         <form onSubmit={ajouterPatient}>
 
@@ -139,7 +127,7 @@ function Patients() {
         </form>
       )}
 
-      {/* RECHERCHE */}
+      {}
       <input
         type="text"
         placeholder="Rechercher un patient..."
@@ -147,7 +135,7 @@ function Patients() {
         onChange={(e) => setRecherche(e.target.value)}
       />
 
-      {/* TABLEAU */}
+      {}
       <table>
         <thead>
           <tr>
@@ -168,12 +156,12 @@ function Patients() {
               <td>{patient.telephone}</td>
 
               <td>
-                {/* 🆕 AJOUT: Bouton pour consulter les détails */}
+                {}
                 <button onClick={() => setPatientSelectionne(patient)}>
                   Consulter
                 </button>
 
-                {/* 🆕 AJOUT: Bouton pour modifier un patient */}
+                {}
                 <button onClick={() => ouvrirModification(patient)}>
                   Modifier
                 </button>
@@ -187,7 +175,7 @@ function Patients() {
         </tbody>
       </table>
 
-      {/* 🆕 AJOUT: Formulaire de modification */}
+      {}
       {patientModifie && (
         <div className="modal">
 
@@ -250,7 +238,7 @@ function Patients() {
         </div>
       )}
 
-      {/* 🆕 AJOUT: Afficher les détails du patient */}
+      {}
       {patientSelectionne && (
         <div className="modal">
 

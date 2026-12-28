@@ -13,9 +13,9 @@ function Dashboard() {
       description: "Rendez-vous aujourd'hui"
     },
     {
-      titre: "Consultations",
+      titre: "urgence",
       nombre: 85,
-      description: "Consultations effectuées"
+      description: "urgence effectuées"
     },
     {
       titre: "Paiements",

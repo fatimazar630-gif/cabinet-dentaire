@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -6,20 +7,24 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('patients', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
+            $table->id('id_patient');
+
+            $table->string('nom');
+            $table->string('prenom');
+            $table->date('date_naissance')->nullable();
+            $table->string('sexe')->nullable();
+            $table->string('CIN')->unique();
+            $table->string('telephone');
+            $table->string('email')->nullable();
+            $table->text('adresse')->nullable();
+            $table->text('antecedents')->nullable();
+            $table->date('date_creation')->nullable();
+        }); 
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('patients');

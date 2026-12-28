@@ -1,10 +1,17 @@
-
-function Sidebar({ page, setPage }) {
+function Sidebar({ page, setPage, onLogout }) {
 
     return (
-        <div className="sidebar">
+       <div className="sidebar">
 
-            <h2>Cabinet Dentaire</h2>
+    {/* LOGO CABINET DENTAIRE */}
+    <div className="logo">
+        <div className="logo-icon">🦷</div>
+        <h2>Cabinet Dentaire</h2>
+        <p>Votre sourire, notre priorité</p>
+        <button onClick={onLogout} className="logout-btn">
+    Déconnexion
+</button>
+    </div>
 
             <ul>
 
@@ -30,24 +37,18 @@ function Sidebar({ page, setPage }) {
                     Rendez-vous
                 </li>
 
-                {/* 🆕 AJOUT: Navigation Consultations */}
-                <li
-                    onClick={() => setPage("Consultations")}
-                    className={page === "Consultations" ? "active" : ""}
-                >
-                    Consultations
-                </li>
+             <li
+  onClick={() => setPage("Dentiste")}
+  className={page === "Dentiste" ? "active" : ""}
+>
+  Dentiste
+</li>
 
-                {/* 🆕 AJOUT: Navigation Traitements */}
-                <li
-                    onClick={() => setPage("Traitements")}
-                    className={page === "Traitements" ? "active" : ""}
-                >
-                    Traitements
-                </li>
+               
 
-                <li>urgence</li>
-
+<li onClick={() => setPage("Urgence")} className={page === "Urgence" ? "active" : ""}>
+  Urgence
+</li>
                 {/* 🆕 AJOUT: Navigation Paiements */}
                 <li
                     onClick={() => setPage("Paiements")}
@@ -56,7 +57,6 @@ function Sidebar({ page, setPage }) {
                     Paiements
                 </li>
 
-                <li>Paramètres</li>
 
                 {/* 🆕 AJOUT: Navigation Calendrier */}
                 <li
@@ -67,6 +67,9 @@ function Sidebar({ page, setPage }) {
                 </li>
 
             </ul>
+            <button onClick={onLogout} className="logout-btn">
+    Déconnexion
+</button>
 
         </div>
     );

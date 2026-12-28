@@ -1,0 +1,80 @@
+.page { padding: 30px 45px; color: #193c56; }
+.page .barre { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 30px; }
+.page input { padding: 12px 14px; border: 1px solid #ddd; border-radius: 6px; }
+.page .btn { background: #193c56; color: #fff; border: 0; border-radius: 6px; padding: 12px 20px; cursor: pointer; }
+.page .btn:hover { background: #315b7a; }
+.page .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.page .carte { background: #fff; padding: 20px; border-radius: 8px; max-width: 420px; display: grid; gap: 12px; margin-bottom: 25px; }
+.page label { display: grid; gap: 5px; }
+.page .table-box { overflow-x: auto; }
+.page table { width: 100%; border-collapse: collapse; background: #fff; color: #000; }
+.page th { background: #193c56; color: #fff; }
+.page th, .page td { padding: 16px; text-align: left; border-bottom: 1px solid #eee; }
+.page .calendrier { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.page .jour-titre { background: #193c56; color: #fff; padding: 10px; text-align: center; }
+.page .jour { background: #fff; min-height: 80px; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+.page .jour span { background: #315b7a; color: #fff; border-radius: 4px; padding: 3px 6px; font-size: 12px; }
+/* MODIFICATION : Calendrier */
+.calendrier {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.calendrier .jour-titre {
+  text-align: center;
+  font-weight: bold;
+  padding: 12px 5px;
+  color: #39358e;
+}
+
+.calendrier .jour {
+  min-height: 100px;
+  padding: 10px;
+  background: white;
+  border: 1px solid #e5e2fa;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.calendrier .jour strong {
+  color: #39358e;
+}
+
+.calendrier .jour span {
+  display: block;
+  padding: 5px;
+  background: #eae8ff;
+  color: #39358e;
+  border-radius: 5px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* MODIFICATION : barre de navigation */
+.page .barre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.page .barre h2 {
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.page .btn {
+  background: #6650d9;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+}

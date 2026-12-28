@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -6,20 +7,26 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('traitements', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
+            $table->id('id_traitement');
+
+            $table->string('intitule');
+            $table->string('dent')->nullable();
+            $table->text('description')->nullable();
+            $table->date('date_debut')->nullable();
+            $table->date('date_fin')->nullable();
+            $table->string('statut')->default('en cours');
+            $table->decimal('montant_total', 10, 2)->default(0);
+
+            // Clé étrangère vers consultation
+            $table->foreignId('id_consultation')
+                  ->constrained('consultations', 'id_consultation')
+                  ->cascadeOnDelete();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('traitements');
