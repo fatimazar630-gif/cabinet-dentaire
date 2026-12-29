@@ -7,7 +7,7 @@
 </head>
 <body>
     <h1>Liste des patients</h1>
-    <a href="{{ route('patients.create') }}">Ajouter un patient</a>
+    <a href="{{ route('patients.create') }}"style="color: red;">Ajouter un patient</a>
 
     <table border="1" cellpadding="6">
         <tr><th>Nom</th><th>Prénom</th><th>CIN</th><th>Téléphone</th><th>Actions</th></tr>

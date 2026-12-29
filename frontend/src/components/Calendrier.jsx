@@ -1,17 +1,34 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./pages.css";
 
-// Exemple : à remplacer par vos rendez-vous
-const rendezVous = [
-  { date: "2026-12-21", texte: "Sara Ahmed" },
-  { date: "2026-12-24", texte: "Youssef Amrani" },
-    { date: "2026-10-10", texte: "fati aamma" },
-
-];
+const API = "http://127.0.0.1:8000/api/rendez-vous";
 const jours = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
 
 export default function Calendrier() {
+  const [rendezVous, setRendezVous] = useState([]);
+  const [erreur, setErreur] = useState("");
   const [mois, setMois] = useState(() => new Date(new Date().getFullYear(), new Date().getMonth(), 1));
+
+  useEffect(() => {
+    fetch(API, { headers: { Accept: "application/json" } })
+      .then((reponse) => {
+        if (!reponse.ok) throw new Error("Erreur " + reponse.status);
+        return reponse.json();
+      })
+      .then((data) =>
+        setRendezVous(
+          data
+            .filter((r) => r.statut !== "annulé")
+            .map((r) => ({
+              id: r.id_rendez_vous,
+              date: r.date_rendez_vous.slice(0, 10),
+              texte: `${r.heure.slice(0, 5)} ${r.patient?.nom ?? ""} ${r.patient?.prenom ?? ""}`,
+            }))
+        )
+      )
+      .catch((e) => setErreur(e.message));
+  }, []);
+
   const annee = mois.getFullYear();
   const m = mois.getMonth();
   const vides = (mois.getDay() + 6) % 7; // semaine commence lundi
@@ -21,6 +38,7 @@ export default function Calendrier() {
   return (
     <div className="page">
       <h1>Calendrier</h1>
+      {erreur && <p style={{ color: "red" }}>{erreur}</p>}
       <div className="barre">
         <button className="btn" onClick={() => changer(-1)}>Précédent</button>
         <h2>{mois.toLocaleDateString("fr-FR", { month: "long", year: "numeric" })}</h2>
@@ -35,7 +53,7 @@ export default function Calendrier() {
             <div key={date} className="jour">
               <strong>{i + 1}</strong>
               {rendezVous.filter((r) => r.date === date).map((r) => (
-                <span key={r.texte}>{r.texte}</span>
+                <span key={r.id}>{r.texte}</span>
               ))}
             </div>
           );

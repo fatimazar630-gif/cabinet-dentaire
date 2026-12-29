@@ -1,133 +1,125 @@
+import { useEffect, useState } from "react";
 
-import { useState } from "react";
+const API = "http://127.0.0.1:8000/api/patients";
+
+const vide = {
+  nom: "", prenom: "", date_naissance: "", sexe: "Homme", CIN: "",
+  telephone: "", email: "", adresse: "", antecedents: ""
+};
+
+const champs = [
+  ["nom", "Nom", "text"],
+  ["prenom", "Prénom", "text"],
+  ["date_naissance", "Date de naissance", "date"],
+  ["CIN", "CIN", "text"],
+  ["telephone", "Téléphone", "tel"],
+  ["email", "Email", "email"],
+  ["adresse", "Adresse", "text"],
+  ["antecedents", "Antécédents", "text"]
+];
+
+// envoie une demande à Laravel
+async function appeler(url, method = "GET", body) {
+  const reponse = await fetch(url, {
+    method,
+    headers: { Accept: "application/json", "Content-Type": "application/json" },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const data = await reponse.json();
+  if (!reponse.ok) throw new Error(data.message || "Erreur " + reponse.status);
+  return data;
+}
 
 function Patients({ patients, setPatients }) {
- 
-
   const [recherche, setRecherche] = useState("");
+  const [form, setForm] = useState(null); // formulaire ajouter / modifier
+  const [selection, setSelection] = useState(null);
+  const [erreur, setErreur] = useState("");
 
-  const [afficherForm, setAfficherForm] = useState(false);
+  async function charger() {
+    try {
+      const data = await appeler(API);
+      const liste = data.data ?? data;
+      setPatients(liste.map((p) => ({ ...p, id: p.id_patient })));
+    } catch (e) {
+      setErreur(e.message);
+    }
+  }
 
+  useEffect(() => {
+    charger();
+  }, []);
 
-  const [nouveauPatient, setNouveauPatient] = useState({
-    nom: "",
-    prenom: "",
-    telephone: ""
-  });
-
-  const [patientModifie, setPatientModifie] = useState(null);
-
-  const [patientSelectionne, setPatientSelectionne] = useState(null);
-
-  function ajouterPatient(e) {
+  async function enregistrer(e) {
     e.preventDefault();
-
-    const patient = {
-      id: Date.now(),
-      ...nouveauPatient
-    };
-
-    setPatients([...patients, patient]);
-
-    setNouveauPatient({
-      nom: "",
-      prenom: "",
-      telephone: ""
-    });
-
-    setAfficherForm(false);
+    setErreur("");
+    const { id, id_patient, ...donnees } = form;
+    try {
+      if (id_patient) {
+        await appeler(`${API}/${id_patient}`, "PUT", donnees);
+      } else {
+        const date_creation = new Date().toISOString().slice(0, 10);
+        await appeler(API, "POST", { ...donnees, date_creation });
+      }
+      setForm(null);
+      charger();
+    } catch (e) {
+      setErreur(e.message);
+    }
   }
 
-  function supprimerPatient(id) {
-    setPatients(patients.filter((patient) => patient.id !== id));
+  async function supprimer(id) {
+    if (!window.confirm("Supprimer ce patient ?")) return;
+    try {
+      await appeler(`${API}/${id}`, "DELETE");
+      charger();
+    } catch (e) {
+      setErreur(e.message);
+    }
   }
 
-  function ouvrirModification(patient) {
-    setPatientModifie({ ...patient });
-  }
-
-  function modifierPatient(e) {
-    e.preventDefault();
-
-    setPatients(
-      patients.map((patient) =>
-        patient.id === patientModifie.id
-          ? patientModifie
-          : patient
-      )
-    );
-
-    setPatientModifie(null);
-  }
-
-  // 🆕 AJOUT: Recherche par nom, prénom et téléphone
-  const patientsFiltres = patients.filter((patient) =>
-    `${patient.nom} ${patient.prenom} ${patient.telephone}`
+  const patientsFiltres = patients.filter((p) =>
+    `${p.nom} ${p.prenom} ${p.telephone}`
       .toLowerCase()
       .includes(recherche.toLowerCase())
   );
 
   return (
     <div className="patients">
-
       <h1>Gestion des Patients</h1>
 
-      {}
-      <button onClick={() => setAfficherForm(!afficherForm)}>
-        {afficherForm ? "Fermer" : "+ Ajouter Patient"}
+      {erreur && <p style={{ color: "red" }}>{erreur}</p>}
+
+      <button onClick={() => setForm(form ? null : vide)}>
+        {form ? "Fermer" : "+ Ajouter Patient"}
       </button>
 
-      {}
-      {afficherForm && (
-        <form onSubmit={ajouterPatient}>
+      {form && (
+        <form onSubmit={enregistrer}>
+          {champs.map(([nom, texte, type]) => (
+            <label key={nom}>
+              {texte}
+              <input
+                type={type}
+                value={(form[nom] ?? "").slice(0, type === "date" ? 10 : undefined)}
+                onChange={(e) => setForm({ ...form, [nom]: e.target.value })}
+                required={["nom", "prenom", "telephone"].includes(nom)}
+              />
+            </label>
+          ))}
 
-          <input
-            type="text"
-            placeholder="Nom"
-            value={nouveauPatient.nom}
-            onChange={(e) =>
-              setNouveauPatient({
-                ...nouveauPatient,
-                nom: e.target.value
-              })
-            }
-            required
-          />
+          <select
+            value={form.sexe ?? "Homme"}
+            onChange={(e) => setForm({ ...form, sexe: e.target.value })}
+          >
+            <option>Homme</option>
+            <option>Femme</option>
+          </select>
 
-          <input
-            type="text"
-            placeholder="Prénom"
-            value={nouveauPatient.prenom}
-            onChange={(e) =>
-              setNouveauPatient({
-                ...nouveauPatient,
-                prenom: e.target.value
-              })
-            }
-            required
-          />
-
-          <input
-            type="tel"
-            placeholder="Téléphone"
-            value={nouveauPatient.telephone}
-            onChange={(e) =>
-              setNouveauPatient({
-                ...nouveauPatient,
-                telephone: e.target.value
-              })
-            }
-            required
-          />
-
-          <button type="submit">
-            Enregistrer
-          </button>
-
+          <button type="submit">Enregistrer</button>
         </form>
       )}
 
-      {}
       <input
         type="text"
         placeholder="Rechercher un patient..."
@@ -135,127 +127,39 @@ function Patients({ patients, setPatients }) {
         onChange={(e) => setRecherche(e.target.value)}
       />
 
-      {}
       <table>
         <thead>
           <tr>
-            <th>ID</th>
-            <th>Nom</th>
-            <th>Prénom</th>
-            <th>Téléphone</th>
-            <th>Action</th>
+            <th>ID</th><th>Nom</th><th>Prénom</th><th>Téléphone</th><th>Action</th>
           </tr>
         </thead>
-
         <tbody>
-          {patientsFiltres.map((patient) => (
-            <tr key={patient.id}>
-              <td>{patient.id}</td>
-              <td>{patient.nom}</td>
-              <td>{patient.prenom}</td>
-              <td>{patient.telephone}</td>
-
+          {patientsFiltres.map((p) => (
+            <tr key={p.id}>
+              <td>{p.id}</td>
+              <td>{p.nom}</td>
+              <td>{p.prenom}</td>
+              <td>{p.telephone}</td>
               <td>
-                {}
-                <button onClick={() => setPatientSelectionne(patient)}>
-                  Consulter
-                </button>
-
-                {}
-                <button onClick={() => ouvrirModification(patient)}>
-                  Modifier
-                </button>
-
-                <button onClick={() => supprimerPatient(patient.id)}>
-                  Supprimer
-                </button>
+                <button onClick={() => setSelection(p)}>Consulter</button>
+                <button onClick={() => setForm(p)}>Modifier</button>
+                <button onClick={() => supprimer(p.id)}>Supprimer</button>
               </td>
             </tr>
           ))}
         </tbody>
       </table>
 
-      {}
-      {patientModifie && (
+      {selection && (
         <div className="modal">
-
-          <h2>Modifier Patient</h2>
-
-          <form onSubmit={modifierPatient}>
-
-            <input
-              type="text"
-              placeholder="Nom"
-              value={patientModifie.nom}
-              onChange={(e) =>
-                setPatientModifie({
-                  ...patientModifie,
-                  nom: e.target.value
-                })
-              }
-              required
-            />
-
-            <input
-              type="text"
-              placeholder="Prénom"
-              value={patientModifie.prenom}
-              onChange={(e) =>
-                setPatientModifie({
-                  ...patientModifie,
-                  prenom: e.target.value
-                })
-              }
-              required
-            />
-
-            <input
-              type="tel"
-              placeholder="Téléphone"
-              value={patientModifie.telephone}
-              onChange={(e) =>
-                setPatientModifie({
-                  ...patientModifie,
-                  telephone: e.target.value
-                })
-              }
-              required
-            />
-
-            <button type="submit">
-              Enregistrer les modifications
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setPatientModifie(null)}
-            >
-              Annuler
-            </button>
-
-          </form>
-
-        </div>
-      )}
-
-      {}
-      {patientSelectionne && (
-        <div className="modal">
-
           <h2>Détails du Patient</h2>
-
-          <p><strong>ID :</strong> {patientSelectionne.id}</p>
-          <p><strong>Nom :</strong> {patientSelectionne.nom}</p>
-          <p><strong>Prénom :</strong> {patientSelectionne.prenom}</p>
-          <p><strong>Téléphone :</strong> {patientSelectionne.telephone}</p>
-
-          <button onClick={() => setPatientSelectionne(null)}>
-            Fermer
-          </button>
-
+          {champs.map(([nom, texte]) => (
+            <p key={nom}><strong>{texte} :</strong> {selection[nom]}</p>
+          ))}
+          <p><strong>Sexe :</strong> {selection.sexe}</p>
+          <button onClick={() => setSelection(null)}>Fermer</button>
         </div>
       )}
-
     </div>
   );
 }

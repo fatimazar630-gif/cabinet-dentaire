@@ -1,63 +1,72 @@
-
+import { useEffect, useState } from "react";
 import "./pages.css";
 
-// MODIFICATION : Paiements liés aux rendez-vous du dentiste
+const API = "http://127.0.0.1:8000/api/paiements";
+
 export default function Paiements({ paiements = [], setPaiements }) {
+  const [erreur, setErreur] = useState("");
 
-  // AJOUT : Modifier le statut du paiement
-  const changerStatut = (id, statut) => {
-    setPaiements(
-      paiements.map((p) =>
-        p.id === id ? { ...p, statut } : p
-      )
-    );
-  };
+  async function charger() {
+    try {
+      const reponse = await fetch(API, { headers: { Accept: "application/json" } });
+      if (!reponse.ok) throw new Error("Erreur " + reponse.status);
+      const data = await reponse.json();
 
-  // AJOUT : Calculer le total payé
-  const totalPaye = paiements
-    .filter((p) => p.statut === "Payé")
-    .reduce((somme, p) => somme + Number(p.montant), 0);
+      setPaiements(
+        data.map((p) => {
+          const c = p.consultations[0];
+          const patient = c?.rendez_vous?.patient;
+          return {
+            id: p.id_paiement,
+            patient: patient ? `${patient.nom} ${patient.prenom}` : "-",
+            motif: c?.motif ?? "-",
+            montant: p.montant,
+            date: p.date_paiement.slice(0, 10),
+            statut: p.statut,
+          };
+        })
+      );
+    } catch (e) {
+      setErreur(e.message);
+    }
+  }
 
-  // AJOUT : Calculer le total non payé
-  const totalNonPaye = paiements
-    .filter((p) => p.statut === "Non payé")
-    .reduce((somme, p) => somme + Number(p.montant), 0);
+  useEffect(() => {
+    charger();
+  }, []);
+
+  async function changerStatut(id, statut) {
+    setErreur("");
+    const reponse = await fetch(`${API}/${id}`, {
+      method: "PUT",
+      headers: { Accept: "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify({ statut }),
+    });
+    if (reponse.ok) charger();
+    else setErreur("Erreur " + reponse.status);
+  }
+
+  const total = (statut) =>
+    paiements
+      .filter((p) => p.statut === statut)
+      .reduce((somme, p) => somme + Number(p.montant), 0);
 
   return (
     <div className="page">
-
       <h1>Gestion des Paiements</h1>
+      {erreur && <p style={{ color: "red" }}>{erreur}</p>}
 
-      {/* AJOUT : Résumé financier */}
       <div className="stats">
-        <div className="stat-card">
-          <h3>Total payé</h3>
-          <h2>{totalPaye} DH</h2>
-        </div>
-
-        <div className="stat-card">
-          <h3>Total non payé</h3>
-          <h2>{totalNonPaye} DH</h2>
-        </div>
-
-        <div className="stat-card">
-          <h3>Nombre de paiements</h3>
-          <h2>{paiements.length}</h2>
-        </div>
+        <div className="stat-card"><h3>Total payé</h3><h2>{total("Payé")} DH</h2></div>
+        <div className="stat-card"><h3>Total non payé</h3><h2>{total("Non payé")} DH</h2></div>
+        <div className="stat-card"><h3>Nombre de paiements</h3><h2>{paiements.length}</h2></div>
       </div>
 
       <div className="table-box">
         <table>
           <thead>
-            <tr>
-              <th>Patient</th>
-              <th>Motif</th>
-              <th>Montant</th>
-              <th>Date</th>
-              <th>Statut</th>
-            </tr>
+            <tr><th>Patient</th><th>Motif</th><th>Montant</th><th>Date</th><th>Statut</th></tr>
           </thead>
-
           <tbody>
             {paiements.map((p) => (
               <tr key={p.id}>
@@ -65,32 +74,20 @@ export default function Paiements({ paiements = [], setPaiements }) {
                 <td>{p.motif}</td>
                 <td>{p.montant} DH</td>
                 <td>{p.date}</td>
-
                 <td>
-                  <select
-                    value={p.statut}
-                    onChange={(e) =>
-                      changerStatut(p.id, e.target.value)
-                    }
-                  >
-                    <option value="Payé">Payé</option>
-                    <option value="Non payé">Non payé</option>
+                  <select value={p.statut} onChange={(e) => changerStatut(p.id, e.target.value)}>
+                    <option>Payé</option>
+                    <option>Non payé</option>
                   </select>
                 </td>
               </tr>
             ))}
-
             {paiements.length === 0 && (
-              <tr>
-                <td colSpan="5">
-                  Aucun paiement pour le moment
-                </td>
-              </tr>
+              <tr><td colSpan="5">Aucun paiement pour le moment</td></tr>
             )}
           </tbody>
         </table>
       </div>
-
     </div>
   );
 }
